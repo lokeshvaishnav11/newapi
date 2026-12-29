@@ -40,6 +40,35 @@ async function getCachedResponse(cacheKey, apiUrl, params) {
     return response.data;
 }
 
+
+app.get("/sportapi/match-list", async (req, res) => {
+    try {
+        const { sportsid,key } = req.query;
+        if (!key || key !== "sjkloiuytgv6789fdghyj") {
+            return res.status(403).json({ success: false, message: "Forbidden: Invalid API Key" });
+        }
+
+        const cacheKey = `matchList_${sportsid}`;
+
+        const data = await getCachedResponse(
+            cacheKey,
+            `${BASE_URL}/sportapi/match-list`,
+            { sportsid }
+        );
+
+        res.json(data);
+
+    } catch (error) {
+        console.error("Match List Error:", error.message);
+
+        res.status(error.response?.status || 500).json(
+            error.response?.data || {
+                success: false,
+                message: "API request failed"
+            }
+        );
+    }
+});
 // ======================================
 // PRIVATE DATA API
 // ======================================
