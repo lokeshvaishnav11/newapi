@@ -46,7 +46,10 @@ async function getCachedResponse(cacheKey, apiUrl, params) {
 
 app.get("/sportapi/privateData", async (req, res) => {
     try {
-        const { marketId, gmid, sportsid } = req.query;
+        const { marketId, gmid, sportsid ,key} = req.query;
+        if (!key || key !== "sjkloiuytgv6789fdghyj") {
+            return res.status(403).json({ success: false, message: "Forbidden: Invalid API Key" });
+        }
 
         const cacheKey = `privateData_${marketId}_${gmid}_${sportsid}`;
 
@@ -76,7 +79,10 @@ app.get("/sportapi/privateData", async (req, res) => {
 
 app.get("/sportapi/sportsResult", async (req, res) => {
     try {
-        const { sportsid, gmid } = req.query;
+        const { sportsid, gmid, key } = req.query;
+            if (!key || key !== "sjkloiuytgv6789fdghyj") {
+            return res.status(403).json({ success: false, message: "Forbidden: Invalid API Key" });
+        }
 
         const cacheKey = `sportsResult_${sportsid}_${gmid}`;
 
